@@ -10,7 +10,9 @@ app.get("/content", async (req, res) => {
     try {
         const response = await fetch("https://example.com");
         const content = await response.text();
-        res.type("text/plain").send(content);
+        res.type("text/plain").send(
+    content.replace(/<[^>]*>/g, " ")
+);
     } catch (error) {
         res.status(500).send("Unable to retrieve content.");
     }
