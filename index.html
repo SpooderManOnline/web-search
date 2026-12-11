@@ -2,38 +2,38 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Search</title>
+    <title>Web Viewer</title>
     <style>
         body {
             background: #101114;
             color: white;
             font-family: Arial, sans-serif;
-            text-align: center;
-            padding-top: 20vh;
-        }
-        input {
-            width: 60%;
-            max-width: 500px;
-            padding: 16px;
-            border: 1px solid #555;
-            border-radius: 30px;
-            background: #222;
-            color: white;
-            font-size: 16px;
+            padding: 40px;
         }
         button {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 20px;
+            padding: 12px 24px;
+            border-radius: 10px;
             cursor: pointer;
+        }
+        pre {
+            white-space: pre-wrap;
+            background: #222;
+            padding: 20px;
+            border-radius: 12px;
         }
     </style>
 </head>
 <body>
-    <h1>Search</h1>
-    <form action="https://www.google.com/search">
-        <input name="q" placeholder="Search the web..." required>
-        <button type="submit">Search</button>
-    </form>
+    <h1>Web Viewer</h1>
+    <button onclick="loadPage()">Load Example</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function loadPage() {
+            const response = await fetch("/content");
+            document.getElementById("result").textContent =
+                await response.text();
+        }
+    </script>
 </body>
 </html>
